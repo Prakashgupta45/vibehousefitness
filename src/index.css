@@ -1,0 +1,322 @@
+@import "tailwindcss";
+
+/* Small phones with the browser toolbar open, and phones held sideways */
+@custom-variant short (@media (max-height: 600px) and (max-width: 1023px));
+
+@theme {
+  --color-ink: #0a0a0a;
+  --color-coal: #111111;
+  --color-char: #181817;
+  --color-steel: #2b2a28;
+  --color-bone: #f3efe8;
+  --color-ash: #aaa49b;
+  --color-ember: #ff5a1f;
+  --color-ember-hot: #ff7a3d;
+  --color-burnt: #b83d0c;
+
+  /* 1800px and up. In rem so it sorts after Tailwind's own breakpoints. */
+  --breakpoint-3xl: 112.5rem;
+
+  /* Section headline size on phones. Larger screens set their own clamp per section. */
+  --text-section: clamp(2.9rem, 13vw, 3.4rem);
+
+  --font-display: "Big Shoulders", "Arial Narrow", Impact, sans-serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background: var(--color-ink);
+    color-scheme: dark;
+  }
+
+  body {
+    background: var(--color-ink);
+    color: var(--color-bone);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: var(--color-ember);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ember);
+    outline-offset: 3px;
+  }
+
+  /* Matches the scrolled header height: compact below 1024px, taller above */
+  section[id] {
+    scroll-margin-top: 56px;
+  }
+
+  @media (min-width: 1024px) {
+    section[id] {
+      scroll-margin-top: 64px;
+    }
+  }
+
+  button,
+  [role="button"],
+  select,
+  summary {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
+@layer components {
+  .display {
+    font-family: var(--font-display);
+    font-weight: 900;
+    text-transform: uppercase;
+    line-height: 0.88;
+    letter-spacing: -0.005em;
+    font-optical-sizing: auto;
+  }
+
+  .eyebrow {
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+  }
+
+  .shell {
+    --gutter: 1.25rem;
+    width: 100%;
+    max-width: 90rem;
+    margin-inline: auto;
+    padding-left: max(var(--gutter), env(safe-area-inset-left));
+    padding-right: max(var(--gutter), env(safe-area-inset-right));
+  }
+
+  @media (min-width: 768px) {
+    .shell {
+      --gutter: 2.5rem;
+    }
+  }
+
+  /* From here the gutter is wide enough to hold the WhatsApp button beside the content */
+  @media (min-width: 1024px) {
+    .shell {
+      --gutter: 3.5rem;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .shell {
+      --gutter: 4.5rem;
+    }
+  }
+
+  @media (min-width: 1800px) {
+    .shell {
+      max-width: 104rem;
+    }
+  }
+
+  /* One fluid vertical rhythm for every section: 64px on phones up to 136px on large desktops */
+  .section-y {
+    padding-block: clamp(4rem, 2.5rem + 5.4vw, 8.5rem);
+  }
+
+  /* Phone and tablet hero fade, measured from the bottom so it sits behind the copy and leaves the athlete clear */
+  @media (max-width: 1023px) {
+    /* Dissolves the bottom of the photo instead of ending it on a hard line */
+    .hero-photo {
+      -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent);
+      mask-image: linear-gradient(to bottom, #000 55%, transparent);
+    }
+
+    .hero-veil {
+      background: linear-gradient(
+        to top,
+        var(--color-ink) 11rem,
+        rgb(10 10 10 / 0.82) 18rem,
+        rgb(10 10 10 / 0.5) 26rem,
+        transparent 34rem
+      );
+    }
+  }
+
+  @media (min-width: 640px) and (max-width: 1023px) {
+    .hero-veil {
+      background: linear-gradient(
+        to top,
+        var(--color-ink) 13rem,
+        rgb(10 10 10 / 0.8) 26rem,
+        rgb(10 10 10 / 0.45) 41rem,
+        transparent 52rem
+      );
+    }
+  }
+
+  /* Short phones: a shallower fade, so the athlete stays visible above the headline */
+  @media (max-height: 600px) and (max-width: 639px) {
+    .hero-veil {
+      background: linear-gradient(
+        to top,
+        var(--color-ink) 9rem,
+        rgb(10 10 10 / 0.7) 16rem,
+        rgb(10 10 10 / 0.3) 22rem,
+        transparent 27rem
+      );
+    }
+  }
+
+  /* Phones held sideways: fade across the photo like the desktop hero, instead of up it */
+  @media (max-height: 600px) and (min-width: 640px) and (max-width: 1023px) {
+    .hero-photo {
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+
+    .hero-veil {
+      background:
+        linear-gradient(to right, var(--color-ink) 18%, rgb(10 10 10 / 0.55) 45%, transparent 72%),
+        linear-gradient(to top, var(--color-ink), transparent 45%);
+    }
+  }
+
+  /* Angled corner used on primary buttons: the brand's signature cut */
+  .notch {
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%);
+  }
+
+  .text-outline {
+    color: transparent;
+    -webkit-text-stroke: 1px rgb(243 239 232 / 0.35);
+  }
+
+  .shimmer {
+    background: linear-gradient(100deg, #151515 30%, #222120 50%, #151515 70%);
+    background-size: 220% 100%;
+    animation: shimmer 1.4s linear infinite;
+  }
+
+  .field {
+    width: 100%;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid rgb(243 239 232 / 0.22);
+    border-radius: 0;
+    padding: 0.75rem 0;
+    color: var(--color-bone);
+    font-size: 1rem;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .field::placeholder {
+    color: #8a847b;
+  }
+
+  .field:hover {
+    border-bottom-color: rgb(243 239 232 / 0.45);
+  }
+
+  .field:focus {
+    outline: none;
+    border-bottom-color: var(--color-ember);
+    box-shadow: 0 1px 0 0 var(--color-ember);
+  }
+
+  .field[aria-invalid="true"] {
+    border-bottom-color: #ff8a73;
+  }
+
+  select.field option {
+    background: var(--color-char);
+    color: var(--color-bone);
+  }
+}
+
+/* Film grain to keep large black areas from feeling flat */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.09;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.marquee-track {
+  animation: marquee 32s linear infinite;
+}
+
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+.map-dark {
+  filter: grayscale(1) invert(0.92) contrast(0.88) brightness(0.95);
+}
+
+/* Floating WhatsApp button: soft pulse, and out of the way while typing on small screens */
+.wa-pulse {
+  animation: wa-pulse 2.4s ease-out infinite;
+}
+
+@media (max-width: 1023px) {
+  /* Returns after a short delay, so it can never slide under a finger that is tapping "Send" */
+  .wa-float,
+  .action-dock {
+    transition:
+      opacity 0.25s 0.35s,
+      visibility 0s 0.35s,
+      scale 0.3s;
+  }
+
+  body:has(#contact form:focus-within) :is(.wa-float, .action-dock) {
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.2s,
+      visibility 0s 0.2s;
+  }
+}
+
+@keyframes wa-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  70%,
+  100% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes shimmer {
+  to {
+    background-position: -220% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .marquee-track,
+  .shimmer,
+  .wa-pulse {
+    animation: none;
+  }
+}
